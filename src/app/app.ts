@@ -1,11 +1,12 @@
-import { Component, signal } from '@angular/core';
+import { Component } from '@angular/core';
+import { Gallery } from './components/gallery/gallery';
 
 @Component({
   selector: 'app-root',
-  imports: [],
+  imports: [Gallery],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('galeria');
+  protected readonly title = 'Retro Gallery';
 }

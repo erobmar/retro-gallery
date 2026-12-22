@@ -1,0 +1,33 @@
+<nav 
+    class="platform-filters" 
+    aria-label="Filtrar por plataforma"
+    [inert]="selectedImage() !== null">
+        @for (platform of platforms; track platform){
+            <button
+                type="button"
+                [class.active]="selectedPlatform() === platform"
+                [attr.aria-pressed]="selectedPlatform() === platform"
+                (click)="selectPlatform(platform)">
+                {{ platform }}
+            </button>
+        }
+</nav>
+
+<section [inert]="selectedImage() !== null">
+    @for (image of filteredImages(); track image.id){
+        <app-image-card 
+        [image]="image"
+        (selected)="selectImage($event)">
+        </app-image-card>
+    }
+</section>
+
+@if (selectedImage(); as currentImage){
+    <app-image-viewer
+        [image]="currentImage"
+        [canNavigate]="filteredImages().length > 1"
+        (closed)="closeViewer()"
+        (previous)="navigateImage(-1)"
+        (next)="navigateImage(1)">
+    </app-image-viewer>
+}

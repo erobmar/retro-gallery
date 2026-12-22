@@ -1,0 +1,12 @@
+<article>
+
+    <button type="button" (click)="selectImage()">
+        <img [src]="image().src" [alt]="image().title">
+    </button>
+
+    <h2>{{ image().title }}</h2>
+    
+    <p>{{ image().platform }} - {{ image().year }}</p>
+    <p>{{ image().description }}</p>
+
+</article>
